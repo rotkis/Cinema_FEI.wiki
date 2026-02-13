@@ -74,32 +74,32 @@ https://drive.google.com/file/d/1IJXIKOvdViA-Lag7SyTDw8SwYtSTs_jC/view?usp=shari
 | Identificação | UC 06 – Autenticar de Meia Entrada |
 |---------------|----------------------------------------|
 | Função | Permite que o sistema valide o direito do cliente à meia-entrada, com base na categoria informada (estudante, idoso, professor). |
-| Atores | Cliente e Cliente Fidelidade |
+| Atores | Cliente |
 | Pré-condição | O cliente deve estar logado.<br>O cliente deve estar no processo de reserva/compra de ingressos. |
 | Pós-condição | O sistema registra a categoria de meia-entrada para o ingresso, se válida, e aplica o desconto. |
-| Fluxo principal |1. Durante a seleção de ingressos, o cliente informa que deseja meia-entrada e seleciona a categoria (estudante, maior de 65 anos, professor).<br>2. O sistema solicita o documento comprobatório (upload ou número de documento).<br>3. O cliente fornece o documento.<br>4. O sistema valida o documento (simulação ou integração futura com bases oficiais).<br>5. O sistema confirma a validação e aplica o desconto ao ingresso. |
+| Fluxo principal | 1. Durante a seleção de ingressos, o cliente informa que deseja meia-entrada e seleciona a categoria (estudante, maior de 65 anos, professor).<br>2. O sistema solicita o documento comprobatório (upload ou número de documento).<br>3. O cliente fornece o documento.<br>4. O sistema valida o documento (simulação ou integração futura com bases oficiais).<br>5. O sistema confirma a validação e aplica o desconto ao ingresso. |
 | Fluxo Alternativo |  |
 | Fluxo Exceção | 4a. Documento inválido ou não comprovado:<br>O sistema informa que a validação falhou e pergunta se o cliente deseja tentar novamente ou prosseguir com ingresso inteiro. |
 
 ---
 
 ### UC 07 – Consultar Salas e Locais
-| Identificação | UC 07 – Consultar Salas e Locais|
+| Identificação | UC 07 – Consultar Salas e Locais |
 |---------------|-----------------------------|
 | Função | Permite que clientes consultem as informações detalhadas das salas de exibição e dos locais (cinemas) disponíveis na rede. |
-| Atores | Cliente e Cliente Fidelidade |
-| Pré-condição | O sistema deve estar disponível (não requer login). |
+| Atores | Cliente |
+| Pré-condição | O sistema deve estar disponível (não requer login).|
 | Pós-condição | O sistema exibe a lista de cinemas e salas com suas respectivas características. |
-| Fluxo principal | 1. O cliente acessa a funcionalidade "Cinemas e Salas".<br>2. O sistema exibe uma lista com todos os cinemas da rede, incluindo endereço e contato.<br>3. O cliente seleciona um cinema de interesse.<br>4. O sistema exibe as salas disponíveis naquele cinema, com informações como: número da sala, capacidade total, tipo de tela (ex: 2D, 3D, IMAX), e comodidades (ex: som Dolby, acessibilidade).<br>5. O sistema também pode exibir a programação atual da sala, se disponível. |
-| Fluxo Alternativo | 3a. Busca por localização:<br>O cliente pode buscar cinemas próximos a um CEP ou cidade informados. |
+| Fluxo principal |1. O cliente acessa a funcionalidade "Cinemas e Salas".<br>2. O sistema exibe uma lista com todos os cinemas da rede, incluindo endereço e contato.<br>3. O cliente seleciona um cinema de interesse.<br>4. O sistema exibe as salas disponíveis naquele cinema, com informações como: número da sala, capacidade total, tipo de tela (ex: 2D, 3D, IMAX), e comodidades (ex: som Dolby, acessibilidade).<br>5. O sistema também pode exibir a programação atual da sala, se disponível.|
+| Fluxo Alternativo | 3a. Busca por localização:<br>O cliente pode buscar cinemas próximos a um CEP ou cidade informados.|
 | Fluxo Exceção | 4a. Nenhum cinema ou sala encontrado:<br>O sistema exibe mensagem informando que não há cinemas cadastrados na região ou no momento. |
 
 ---
 
-### UC 08 – Comprar Ingresso
-| Identificação | UC 08 – Comprar Ingresso |
+### UC 08 – Acompanhar o Status do Pedido
+| Identificação | UC 08 – Acompanhar o Status do Pedido |
 |---------------|----------------------------------------|
-| Função |Permite que o cliente realize a compra completa de um ou mais ingressos, desde a escolha da sessão até o pagamento. |
+| Função | Permitir que clientes acompanhem o andamento do pedido. |
 | Atores | Cliente e API dos Correios |
 | Pré-condição | O cliente estar logado na conta. <br> O cliente ter um pedido confirmado. |
 | Pós-condição | O sistema exibe o status atualizado do pedido. |
