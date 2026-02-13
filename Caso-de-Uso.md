@@ -96,20 +96,20 @@ https://drive.google.com/file/d/1IJXIKOvdViA-Lag7SyTDw8SwYtSTs_jC/view?usp=shari
 
 ---
 
-### UC 08 – Acompanhar o Status do Pedido
-| Identificação | UC 08 – Acompanhar o Status do Pedido |
+### UC 08 – Comprar Ingresso
+| Identificação | UC 08 – Comprar Ingresso |
 |---------------|----------------------------------------|
-| Função | Permitir que clientes acompanhem o andamento do pedido. |
-| Atores | Cliente e API dos Correios |
-| Pré-condição | O cliente estar logado na conta. <br> O cliente ter um pedido confirmado. |
-| Pós-condição | O sistema exibe o status atualizado do pedido. |
-| Fluxo principal | 1. O cliente acessa a funcionalidade "Acompanhar Pedido".<br>2. O sistema exibe uma lista de pedidos.<br>3. O cliente seleciona um pedido.<br>4. O sistema consulta a API e exibe status (em análise, enviado, entregue). |
-| Fluxo Alternativo |  |
-| Fluxo Exceção | 2a. Se o cliente não tiver nenhum pedido, o sistema exibe uma mensagem informando que não há pedidos. |
+| Função | Permite que o cliente realize a compra completa de um ou mais ingressos, desde a escolha da sessão até o pagamento. |
+| Atores | Cliente e API de Pagamento |
+| Pré-condição | O cliente estar logado. |
+| Pós-condição | O cliente possui ingressos confirmados para a sessão escolhida. |
+| Fluxo principal | 1. O cliente consulta filmes (UC 04).<br>2. O cliente seleciona uma sessão.<br>3. O cliente escolhe os assentos (UC 05).<br>4. O cliente informa se há meia-entrada e valida (UC 06).<br>5. O sistema exibe o resumo da compra e as opções de pagamento (cartão de crédito, débito, Pix).<br>6. O cliente escolhe a forma de pagamento e fornece os dados necessários.<br>7. O sistema se comunica com o gateway de pagamento para processar a transação.<br>8. O gateway confirma o pagamento.<br>9. O sistema registra a venda, confirma a ocupação dos assentos e gera os ingressos (digitais).<br>10. O sistema exibe mensagem de sucesso e disponibiliza os ingressos para o cliente (UC 11). |
+| Fluxo Alternativo | 6a. Pagamento via Pix:<br>O sistema exibe QR Code e código para pagamento. Após a confirmação do pagamento (via webhook), segue para o passo 9. |
+| Fluxo Exceção | 8a. Pagamento recusado: <br>O sistema informa o cliente e oferece a opção de tentar novamente com outro método. Os assentos permanecem reservados temporariamente. |
 
 ---
 
-### UC 09 – Avaliar Ferramenta
+### UC 09 – Reservar os melhores assentos
 | Identificação | UC 09 – Avaliar Ferramenta |
 |---------------|-----------------------------|
 | Função | Permite que clientes avaliem as ferramentas após o uso. |
