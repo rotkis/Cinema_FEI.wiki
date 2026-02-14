@@ -1,5 +1,4 @@
 Diagrama de casos de uso
-https://drive.google.com/file/d/1IJXIKOvdViA-Lag7SyTDw8SwYtSTs_jC/view?usp=sharing
 
 ![Diagrama](https://raw.githubusercontent.com/rotkis/Cinema_FEI/main/Cinema_fei.png)
 
@@ -110,38 +109,38 @@ https://drive.google.com/file/d/1IJXIKOvdViA-Lag7SyTDw8SwYtSTs_jC/view?usp=shari
 ---
 
 ### UC 09 – Reservar os melhores assentos
-| Identificação | UC 09 – Avaliar Ferramenta |
+| Identificação | UC 09 – Reservar os melhores assentos |
 |---------------|-----------------------------|
-| Função | Permite que clientes avaliem as ferramentas após o uso. |
-| Atores | Cliente |
-| Pré-condição | O cliente deve estar logado.<br>O cliente deve ter realizado o aluguel da ferramenta. |
-| Pós-condição | O sistema armazena e disponibiliza a avaliação vinculada à ferramenta. |
-| Fluxo principal | 1. O cliente acessa a funcionalidade "Avaliar Ferramenta".<br>2. O sistema exibe um formulário de avaliação (com estrelas e comentários). <br>3. O cliente preenche os campos obrigatórios. <br>4. O cliente confirma o envio.<br>5. O sistema valida os dados.<br>6. O sistema registra a avaliação. |
-| Fluxo Alternativo |  |
-| Fluxo Exceção | 3a. Se o cliente não preencher os campos obrigatórios, o sistema exibe uma mensagem de erro destacando os campos faltantes.<br>O fluxo retorna ao passo 2 do fluxo principal. |
+| Função | Permite que clientes do programa de fidelidade reservem assentos preferenciais (ex: centrais, com melhor visão) com até dois dias de antecedência. |
+| Atores | Cliente Fidelidade |
+| Pré-condição | O cliente deve estar logado e ser membro do programa de fidelidade. |
+| Pós-condição |O cliente reserva assentos preferenciais com antecedência. |
+| Fluxo principal |1. O cliente acessa a consulta de filmes (UC 04).<br>2. O sistema identifica que o cliente é membro do programa de fidelidade.<br>3. O cliente seleciona uma sessão que ocorrerá em até 2 dias.<br>4. O sistema exibe o mapa da sala, destacando os assentos preferenciais disponíveis.<br>5. O cliente seleciona os assentos desejados.<br>6. O sistema reserva os assentos (bloqueio temporário).<br>7. O cliente prossegue para a compra (UC 08). |
+| Fluxo Alternativo | 3a. Sessão com mais de 2 dias:<br>O sistema não habilita o benefício; os melhores assentos só podem ser reservados por clientes comuns na data da sessão (sujeito à disponibilidade). |
+| Fluxo Exceção | |
 
 ---
 
-### UC 10 – Devolver Ferramenta
-| Identificação | UC 10 – Devolver Ferramenta |
+### UC 10 – Validar o ingresso aniversário
+| Identificação | UC 10 – Validar o ingresso aniversário |
 |---------------|------------------------------|
-| Função | Permite que clientes registrem a devolução de ferramentas. |
-| Atores | Cliente e API dos Correios |
-| Pré-condição | O cliente deve estar logado.<br>O cliente deve ter realizado o aluguel da ferramenta.<br>O cliente deve ter recebido a ferramenta. |
-| Pós-condição | O sistema registra a devolução. <br>O sistema envia uma mensagem notificando o fornecedor. |
-| Fluxo principal | 1. O cliente acessa a funcionalidade "Devolução". <br>2. O sistema exibe as ferramentas alugadas e ainda não devolvidas. <br>3. O sistema consulta a API dos Correios e exibe opções de devolução (agendar coleta em domicílio ou gerar código de postagem para a agência). <br>4. O cliente seleciona opção desejada. <br>5. O sistema registra a solicitação de devolução. <br> 6. A API dos Correios retorna o protocolo/código de postagem ou data de coleta.<br> 7. O sistema exibe essas informações para o cliente. <br> 8. O fornecedor é notificado da devolução agendada. |
-| Fluxo Alternativo |  |
-| Fluxo Exceção | 2a. Se o cliente não tiver alugado nenhuma ferramenta, o sistema exibe uma mensagem informando que não há devoluções. |
+| Função | Permite que o sistema identifique clientes aniversariantes e aplique o benefício do ingresso gratuito. |
+| Atores | Cliente Fidelidade |
+| Pré-condição | O cliente deve estar logado e ser membro do programa de fidelidade. |
+| Pós-condição | O cliente recebe um ingresso gratuito para usar no mês de seu aniversário. |
+| Fluxo principal |1. O sistema verifica diariamente a data de aniversário dos clientes cadastrados.<br>2. Ao identificar um aniversariante do mês, o sistema adiciona automaticamente um cupom de ingresso gratuito à conta do cliente.<br>3. O cliente é notificado (por e-mail ou no sistema) sobre o benefício.<br>4. Ao comprar um ingresso, o cliente pode optar por usar o cupom de aniversário (válido para uma sessão comum, sujeito a regras). |
+| Fluxo Alternativo | 4a. Cliente tenta usar o benefício em uma sessão não permitida:<br>O sistema informa que o cupom não é válido para aquela sessão (ex: sessões especiais). |
+| Fluxo Exceção |  |
 
 ---
 
-### UC 11 – Aplicar Juros
-| Identificação | UC 11 – Aplicar Juros |
+### UC 11 – Obter ingresso
+| Identificação | UC 11 – Obter ingresso |
 |---------------|------------------------|
-| Função | Permite que o sistema aplique automaticamente juros sobre o valor do aluguel atrasado. |
-| Atores | API de Pagamento e Cliente |
-| Pré-condição | O cliente deve ter um aluguel ativo com data de devolução vencida.<br>O cliente deve ter um cartão de crédito cadastrado no sistema. |
-| Pós-condição | O sistema registra a cobrança de juros no pedido do cliente.<br>O sistema envia notificação ao cliente informando a cobrança realizada. |
-| Fluxo principal | 1. O sistema identifica que a data de devolução da ferramenta foi ultrapassada.<br>2. O sistema calcula automaticamente o valor dos juros com base nas regras de cobrança (valor fixo por atraso).<br>3. O sistema envia os dados da cobrança (valor original + juros) para a API de Pagamento.<br>4. A API processa a cobrança no cartão do cliente.<br>5. O sistema registra a cobrança no histórico do pedido.<br>6. O sistema notifica o cliente informando a cobrança e o novo saldo devido. |
-| Fluxo Alternativo |  |
-| Fluxo Exceção | 4a. Se a cobrança no cartão de crédito do cliente falhar ou for recusada, o sistema notifica o cliente e solicita atualização dos dados de pagamento. |
+| Função | Permite que o cliente visualize e receba seus ingressos após a confirmação da compra. |
+| Atores |  Cliente |
+| Pré-condição | O cliente deve ter concluído uma compra com sucesso. |
+| Pós-condição | O ingresso é disponibilizado ao cliente em formato digital (e opção de impressão). |
+| Fluxo principal | 1. Após a confirmação do pagamento (UC 08), o sistema redireciona o cliente para a página de ingressos.<br>2. O sistema exibe os ingressos comprados, com código QR, filme, sala, horário e assento.<br>3. O cliente pode baixar o PDF ou imprimir o ingresso.<br>4. O sistema também envia os ingressos por e-mail.|
+| Fluxo Alternativo | 1a. Acesso posterior:<br>O cliente acessa a área "Meus Ingressos" no sistema e visualiza os ingressos de compras passadas e futuras. |
+| Fluxo Exceção |  |
