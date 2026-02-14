@@ -63,5 +63,5 @@ O sistema foi modelado utilizando casos de uso UML, com especificações detalha
 Os casos de uso cobrem todas as funcionalidades descritas no escopo, garantindo rastreabilidade e clareza no desenvolvimento.
 
 Contribuidores:
-Arthur Carvalho Rotkis RA:22.123.116-0
-Fabio Botelho RA:22.123
+Arthur Carvalho Rotkis RA:22.123.116-0<br>
+Fábio Martins Botelho RA:22.122.068-4
