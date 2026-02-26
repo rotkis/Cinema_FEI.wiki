@@ -130,7 +130,7 @@ Diagrama de casos de uso
 | Pós-condição | O cliente recebe um ingresso gratuito para usar no mês de seu aniversário. |
 | Fluxo principal |1. O sistema verifica diariamente a data de aniversário dos clientes cadastrados.<br>2. Ao identificar um aniversariante do mês, o sistema adiciona automaticamente um cupom de ingresso gratuito à conta do cliente.<br>3. O cliente é notificado (por e-mail ou no sistema) sobre o benefício.<br>4. Ao comprar um ingresso, o cliente pode optar por usar o cupom de aniversário (válido para uma sessão comum, sujeito a regras). |
 | Fluxo Alternativo | 4a. Cliente tenta usar o benefício em uma sessão não permitida:<br>O sistema informa que o cupom não é válido para aquela sessão (ex: sessões especiais). |
-| Fluxo Exceção |  |
+| Fluxo Exceção | Caso a data de nascimento do documento não coincida com a cadastrada a validação será negada  |
 
 ---
 
