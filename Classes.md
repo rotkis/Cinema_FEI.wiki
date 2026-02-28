@@ -1,4 +1,5 @@
 Diagrama de Classes
 
 
-<img width="738" height="1148" alt="Diagrama Classes drawio" src="https://github.com/user-attachments/assets/f8b3055b-7d77-431a-995c-bc6ca3317666" />
+
+<img width="1005" height="1178" alt="Diagrama Classes drawio (1)" src="https://github.com/user-attachments/assets/fab676c9-662f-40fb-8eb9-adeb0d8e86a0" />
