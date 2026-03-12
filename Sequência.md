@@ -3,20 +3,102 @@ Diagrama de sequência
 https://drive.google.com/file/d/1DGXRnVokTe5ese4IXIUw6BoRvhULiEhm/view?usp=drive_link
 
 UC-01
+```mermaid
+sequenceDiagram
+    actor administrador
+    participant Administrador
+    participant Filme
 
-https://mermaid.live/edit#pako:eNqNUsFOAjEQ_ZU6J02AsCxQtgcSgmJMDBy8mU1M2Q7QyG7X2a5BCV_jwQ_hx-wuSEAQ7akz0_fevJcuITIKQUCGLzkmEV5rOSUZhwlzR0bWEJMq1onOLEllaDNIJVkd6VQmlvXOjwd6HmOYbAn331a73QOsYKOxRbp3tRwN-k-9Yf9ueHN5tdtFv0qLp_QOWlXHKw95caHHmti8YGYK2aTYKWPITLr-XH-Yoqfj1JCVxDayG2KF52TPu7lFcoFqSWUC2X98nHLT7ZZ4wXZ8R0zbiIteea0eJ_uQR5hl5uLI1h72rxR_5fjhZN8LVGBKWoGwlGMFYqRYFiUsi3kIdoZOHoS7KknPIYTJymHcz3k0Jv6GkcmnMxATOc9clafKqW4_6q7rwlFIfZMnFoTf9EoSEEtYuLJRCwLe8ep-2-ftoOVX4A0E57VWoxF4Xp17nHO_uarAe6lar3V4MwiCToPXW23eaa--AE4KD-Q
+    administrador->>Administrador: ObterListaOFC_ANCINE()
+    activate Administrador
+    Administrador-->>administrador: exibir lista de filmes e opção de importar ANCINE
+    deactivate Administrador
+    administrador->>Administrador:GerenciarFilmes()
+    activate Administrador
+    
+    Administrador->>Filme: Gerenciar()
+    activate Filme
+    Filme-->>Administrador: Sucesso!
+    deactivate Filme
+    Administrador-->>administrador: Sucesso!
+    deactivate Administrador
+```
+
 
 UC-02
+```mermaid
+sequenceDiagram
+    actor administrador
+    participant Administrador
+    participant Filme
 
-https://mermaid.live/edit#pako:eNqVUs1OwzAMfpXgE0jb1J9tWXKYhApISAgO3FAlFBpvRKxNcVMETHsaDjzIXoy0HRMTMEEOke3P_j7b8hIyqxEkVPhYY5HhiVFzUnlaMP9U5iwxpXNTmMqR0pY6oFTkTGZKVTh2vB8-M4sc02JD-DW3P53u1Ep2deeQLryvrs6S2-PL5Pzy9PBo24t5Ug5_0tsJ9T2v2uXFZ3NniC0aZqaRzZqeKobMluv39ZttYiYvLTlFrJPtiDXuk90_TaK0amxqN1D9f47ptK2UzDNRR_WNZLPdJtaa_e9Lva4zrCp78LdV7Wb_Pn-Hdz_0YE5Gg3RUYw9ypFw1LiwbPAV3j75JkN7Uih5SSIuVr_HncWNt_llGtp7fg5ypReW9utRedXON2yhhoZESWxcOZBTHLQnIJTyDjKOBEHwSBvE45mMx8uALSM4HoygSYRjwkHMeD1c9eG1Vg8GED4UQk3AYhCMRcbH6AI6oB9I
+    administrador->>Administrador: ObterListaOFC_ANCINE()
+    activate Administrador
+    Administrador-->>administrador: exibir lista de filmes e opção de importar ANCINE
+    deactivate Administrador
+    administrador->>Administrador:CadastrarFilmes()
+    activate Administrador
+    Administrador->>Filme: Cadrastrar()
+    activate Filme
+    Filme-->>Administrador: Sucesso!
+    Administrador-->>administrador: Sucesso!
+    deactivate Administrador
+```
+    
+    
 
 UC-03
+```mermaid
+sequenceDiagram
+    
+    actor administrador
+    participant Administrador
+    participant Relatorio
 
-https://mermaid.live/edit#pako:eNrdU0tPAjEQ_ivrnDRZyO52X_RAQpAYLxw08WA2Mc12hEa2xdkuUQn_3fJwA4jo2R6a-Wbm--aRdgmlkQgcanxtUJd4rcSERFVoz53tLUpryBOyUlrVloQ0tA3MBVlVqrnQ1hucD9_hTDgVZQq9E93P7_T7B3zuPSC1lMurtg-1EBZP1RocybVk7t0giTNie52t_S3sfG_qvimxrs3FNlPiTxqHzTgdcTScM0-onBjrT7sa6YXam_BpMB7ejkf_bmubMeVvewMfJqQkcEsN-lAhVWINYbnmFWCnWGEB3JlS0EsBhV45jnukj8ZUXzQyzWQK_FnMaoeauXR1dj-j9RJqiTQ0jbbAwzzdiABfwpuDLOiGURynSS-OWB7lPrwDZ2mXBWGSxVmQBSyMkpUPH5uqQTeNWZ6kCXPZOeslvdUnoKE5QA
-
+    administrador->>Administrador: VerRelatorio()
+    activate Administrador
+    Administrador->>Relatorio: GerarRelatorio()
+    activate Relatorio
+    Relatorio-->>Administrador: Sucesso!
+    deactivate Relatorio
+    Administrador-->>administrador: Visto!
+    deactivate Administrador
+    
+    administrador->>Administrador: EnviarRelatorio_ANCINE()
+    activate Administrador
+    Administrador->>Relatorio: GerarRelatorio()
+    activate Relatorio
+    Relatorio-->>Administrador: Sucesso!
+    deactivate Relatorio
+    Administrador-->>administrador: Enviado!
+    deactivate Administrador
+```
 UC-04
+```mermaid
+sequenceDiagram
 
-https://mermaid.live/edit#pako:eNqNUt1uwiAUfhVyrrakmra2rHJhstR5tSdYeoPlqGQtdJQaN-Mj7Sn2YqN_zkWXjCYEvvP9HKBHyLVAYFDjW4Mqx6XkW8PLTLUfcYPnVhuSFhKVxZUUWEjBBd4o9lDFjZW5rLiyJL8sXJdXsihxzOnnwWqyWAxaRlKt6qaw3HT0-u6-Zz7mVu65xd8hV33-wyk_Z3Y4I0tZV1rJtewtrhKHvlusW04uQ55lbTkRSDZdCBGd2dfnHmXda5bIbziNXTivdPR6Osj1QKrJX7Sfs94UXKSdb-r8uuDB1kgBzJoGPSjRlLzdwrEtZ2B36PoD5paCm9cMMnVyGvd6L1qXo8zoZrsDtuFF7XZNJVzY8B-dUYNKoEl1oyywWTDrTIAd4QCM-tMkePApDeYhDek89uAdWBAFUxolNAlo5NMwPnnw0YW2bN9BSRiG0UMc-8HpGz9R6Pk
+
+    actor ClienteFidelidade
+    actor Cliente
+    participant cliente
+    
+    participant Filme
+
+    
+    Cliente->>cliente: ConsultarFilmes()
+    Activate cliente
+    ClienteFidelidade->>cliente: ConsultarFilmes()
+    cliente->>Filme: Disponibilidade()
+    Activate Filme
+    Filme-->>cliente: Lista de filmes disponíveis
+    Deactivate Filme
+    cliente-->>Cliente: Exibe Filmes 
+    cliente-->>ClienteFidelidade: Exibe Filmes 
+    Deactivate cliente
+```
+
+
+   
 
 UC-05
 
