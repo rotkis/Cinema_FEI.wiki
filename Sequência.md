@@ -154,6 +154,28 @@ sequenceDiagram
     
     Deactivate ProgramaFidelidade
 ```
+UC-06
+```mermaid
 
+sequenceDiagram
+
+    actor ClienteFidelidade
+    actor Cliente
+    participant cliente
+    participant Ingresso
+    
+    Cliente->>cliente: Compra()
+    activate cliente
+    ClienteFidelidade->>cliente: Compra()
+    cliente->>Ingresso: ValidaçãoMeia()
+    activate Ingresso
+    Ingresso-->>cliente: Validado
+    deactivate Ingresso
+    cliente-->>Cliente: Validado
+    cliente-->>ClienteFidelidade: Validado
+    deactivate cliente
+    
+    
+```
 
 
