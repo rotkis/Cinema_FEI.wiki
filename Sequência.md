@@ -178,4 +178,52 @@ sequenceDiagram
     
 ```
 
+UC -07 
+```mermaid
+
+sequenceDiagram
+
+    actor ClienteFidelidade
+    actor Cliente
+    participant cliente
+    participant Filme
+    participant Cinema
+    participant Sessão
+    participant Sala
+    
+    
+    Cliente->>cliente: ConsultarLugares()
+    Activate cliente
+    ClienteFidelidade->>cliente: ConsultarLugares()
+   
+    cliente->>Filme: Disponibilidade()
+    Activate Filme
+    
+    Filme->>Cinema: Disponibilidade()
+    Activate Cinema
+    
+    Cinema->>Sessão: Disponibilidade()
+    Activate Sessão
+    
+
+    Sessão->>Sala: Disponibilidade()
+    Activate Sala
+    
+    
+    
+    Sala-->>Sessão: Lista de itens disponíveis
+    Deactivate Sala
+    Sessão-->>Cinema: Lista de itens disponíveis
+    Deactivate Sessão
+    Cinema-->>Filme: Lista de itens disponíveis
+    Deactivate Cinema
+    Filme-->>cliente: Lista de itens disponíveis
+    Deactivate Filme
+
+    cliente-->>Cliente: Exibe salas e locais
+    cliente-->>ClienteFidelidade: Exibe salas e locais
+    Deactivate cliente
+    
+```
+
 
