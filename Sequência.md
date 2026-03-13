@@ -1,8 +1,8 @@
 Diagrama de sequência
 
-https://drive.google.com/file/d/1DGXRnVokTe5ese4IXIUw6BoRvhULiEhm/view?usp=drive_link
 
-UC-01
+
+## UC 01 – Gerenciar os filmes
 ```mermaid
 sequenceDiagram
     actor administrador
@@ -25,7 +25,7 @@ sequenceDiagram
 ```
 
 
-UC-02
+## UC 02 – Cadastrar os filmes
 ```mermaid
 sequenceDiagram
     actor administrador
@@ -47,7 +47,7 @@ sequenceDiagram
     
     
 
-UC-03
+## UC 03 – Gerar relatório
 ```mermaid
 sequenceDiagram
     
@@ -73,7 +73,9 @@ sequenceDiagram
     Administrador-->>administrador: Enviado!
     deactivate Administrador
 ```
-UC-04
+
+
+## UC 04 – Consultar Filmes
 ```mermaid
 sequenceDiagram
 
@@ -100,7 +102,7 @@ sequenceDiagram
 
    
 
-UC-05
+## UC 05 – Reservar assentos
 ```mermaid
 sequenceDiagram
 
@@ -154,7 +156,7 @@ sequenceDiagram
     
     Deactivate ProgramaFidelidade
 ```
-UC-06
+## UC 06 – Autenticar de Meia Entrada
 ```mermaid
 
 sequenceDiagram
@@ -178,7 +180,7 @@ sequenceDiagram
     
 ```
 
-UC -07 
+## UC 07 – Consultar Salas e Locais
 ```mermaid
 
 sequenceDiagram
@@ -225,5 +227,41 @@ sequenceDiagram
     Deactivate cliente
     
 ```
+
+## UC 08 – Comprar Ingresso
+
+```mermaid
+
+
+```
+
+## UC 09 – Reservar os melhores assentos
+
+```mermaid
+
+
+```
+
+## UC 10 – Validar o ingresso aniversário
+
+```mermaid
+
+
+```
+
+## UC 11 – Obter ingresso
+
+```mermaid
+
+
+```
+
+## UC 12 – Gerenciar Salas e Assentos
+
+```mermaid
+
+
+```
+
 
 
