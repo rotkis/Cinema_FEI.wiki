@@ -41,6 +41,7 @@ sequenceDiagram
     Administrador->>Filme: Cadrastrar()
     activate Filme
     Filme-->>Administrador: Sucesso!
+    deactivate Filme
     Administrador-->>administrador: Sucesso!
     deactivate Administrador
 ```
