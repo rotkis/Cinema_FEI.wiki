@@ -248,9 +248,6 @@ sequenceDiagram
     deactivate Pagamento
     cliente -->> Cliente: confirmação de Pagamento
     cliente -->> ClienteFidelidade: confirmação de Pagamento 
-    
-    
-       
     deactivate cliente
    
     
