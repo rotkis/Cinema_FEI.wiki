@@ -117,7 +117,7 @@ sequenceDiagram
     participant Sala
     participant Assento
     
-    Cliente->>cliente: ConsultarLugares()
+    Cliente->>cliente: FzrReserva()
     Activate cliente
     ClienteFidelidade->>ProgramaFidelidade: EntrarFidelidade()
     Activate ProgramaFidelidade
