@@ -107,8 +107,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
 
-    actor ClienteFidelidade
-    participant ProgramaFidelidade
+   
     actor Cliente
     participant cliente
     participant Filme
@@ -119,9 +118,6 @@ sequenceDiagram
     
     Cliente->>cliente: FzrReserva()
     Activate cliente
-    ClienteFidelidade->>ProgramaFidelidade: EntrarFidelidade()
-    Activate ProgramaFidelidade
-    ProgramaFidelidade->>cliente: Melhores Assentos()
     cliente->>Filme: Disponibilidade()
     Activate Filme
     
@@ -151,11 +147,11 @@ sequenceDiagram
     Deactivate Filme
 
     cliente-->>Cliente: Exibe assentos
-    cliente-->>ProgramaFidelidade: Exibe Melhores Assesntos
-    Deactivate cliente
-    ProgramaFidelidade-->>ClienteFidelidade: Exibe Melhores Assentos
     
-    Deactivate ProgramaFidelidade
+    Deactivate cliente
+    
+    
+  
 ```
 ## UC 06 – Autenticar de Meia Entrada
 ```mermaid
@@ -264,7 +260,57 @@ sequenceDiagram
 ## UC 09 – Reservar os melhores assentos
 
 ```mermaid
+sequenceDiagram
 
+    actor ClienteFidelidade
+    participant ProgramaFidelidade
+    participant cliente
+    participant Filme
+    participant Cinema
+    participant Sessão
+    participant Sala
+    participant Assento
+    
+    ClienteFidelidade->>ProgramaFidelidade: EntrarFidelidade()
+    
+
+    Activate ProgramaFidelidade
+    ProgramaFidelidade->>cliente: Melhores Assentos()
+    Activate cliente
+    cliente->>Filme: Disponibilidade()
+    Activate Filme
+    
+    Filme->>Cinema: Disponibilidade()
+    Activate Cinema
+    
+    Cinema->>Sessão: Disponibilidade()
+    Activate Sessão
+    
+
+    Sessão->>Sala: Disponibilidade()
+    Activate Sala
+    
+    
+    Sala->>Assento: Reserva()
+    Activate Assento
+    Assento-->>Sala: Lista de itens disponíveis
+    Deactivate Assento
+
+    Sala-->>Sessão: Lista de itens disponíveis
+    Deactivate Sala
+    Sessão-->>Cinema: Lista de itens disponíveis
+    Deactivate Sessão
+    Cinema-->>Filme: Lista de itens disponíveis
+    Deactivate Cinema
+    Filme-->>cliente: Lista de itens disponíveis
+    Deactivate Filme
+
+    cliente-->>Cliente: Exibe assentos
+    cliente-->>ProgramaFidelidade: Exibe Melhores Assesntos
+    Deactivate cliente
+    ProgramaFidelidade-->>ClienteFidelidade: Exibe Melhores Assentos
+    
+    Deactivate ProgramaFidelidade
 
 ```
 
