@@ -232,7 +232,32 @@ sequenceDiagram
 ## UC 08 – Comprar Ingresso
 
 ```mermaid
+sequenceDiagram
 
+    actor ClienteFidelidade
+    actor Cliente
+    participant cliente
+    participant Pagamento
+    actor PagamentoAPI
+
+    Cliente ->>cliente: Compra(metodoPag)
+    activate cliente
+    ClienteFidelidade ->>cliente: Compra(metodoPag)
+    cliente ->>Pagamento: MetodoPag()
+    activate Pagamento 
+    Pagamento -->> PagamentoAPI: Requsição de metodo de Pagamento
+    PagamentoAPI ->> Pagamento: ValidacaoPag()
+    Pagamento -->> PagamentoAPI: confirmação de Pagamento
+    Pagamento -->> cliente: confirmação de Pagamento
+    deactivate Pagamento
+    cliente -->> Cliente: confirmação de Pagamento
+    cliente -->> ClienteFidelidade: confirmação de Pagamento 
+    
+    
+       
+    deactivate cliente
+   
+    
 
 ```
 
