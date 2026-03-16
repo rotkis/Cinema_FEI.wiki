@@ -305,7 +305,6 @@ sequenceDiagram
     Filme-->>cliente: Lista de itens disponíveis
     Deactivate Filme
 
-    cliente-->>Cliente: Exibe assentos
     cliente-->>ProgramaFidelidade: Exibe Melhores Assesntos
     Deactivate cliente
     ProgramaFidelidade-->>ClienteFidelidade: Exibe Melhores Assentos
