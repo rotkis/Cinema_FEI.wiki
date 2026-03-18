@@ -279,18 +279,17 @@ sequenceDiagram
     end
 
     activate Cinema
-    Cinema->>Sala: Disponibilidade()
     activate Sala
-    Sala->>Sessao: Disponibilidade()
     activate Sessao
+    
+    Cinema->>Sala: Disponibilidade()
+    Sala->>Sessao: Disponibilidade()
     Sessao-->>Sala: Programação atual da sala
     deactivate Sessao
 
     alt Cinemas/salas encontrados
         Sala-->>Cinema: Lista de salas (numero, tipo tela, capacidade, comodidades)
-        deactivate Sala
         Cinema-->>Cliente: Lista de cinemas e salas com programação
-        deactivate Cinema
         Cliente-->>c: Exibe cinemas, salas e locais
         Cliente-->>cf: Exibe cinemas, salas e locais
     else Nenhum cinema ou sala encontrado
@@ -301,9 +300,12 @@ sequenceDiagram
         Cliente-->>c: Aviso: nenhum cinema cadastrado na região.
         Cliente-->>cf: Aviso: nenhum cinema cadastrado na região.
     end
-
-    deactivate Cliente
     
+    
+    
+    
+    deactivate Cliente
+
 ```
 
 ## UC 08 – Comprar Ingresso
@@ -336,7 +338,6 @@ sequenceDiagram
         activate api
         api-->>Pagamento: Confirmação de pagamento
         deactivate api
-
     else Pagamento via Pix
         Pagamento->>api: gerarQRCode()
         activate api
@@ -348,7 +349,6 @@ sequenceDiagram
 
     alt Pagamento confirmado
         Pagamento-->>Cliente: Pagamento confirmado
-        deactivate Pagamento
         Cliente->>Ingresso: Consulta() [gerar ingresso digital]
         activate Ingresso
         Ingresso-->>Cliente: Ingressos gerados (UC 11)
@@ -362,6 +362,7 @@ sequenceDiagram
         Cliente-->>cf: Pagamento recusado. Tente outro método. Assentos ainda reservados.
     end
 
+    
     deactivate Cliente
 
 ```
@@ -393,14 +394,12 @@ sequenceDiagram
 
     alt Sessão ocorre em até 2 dias
         Sessao-->>Cliente: Sessão dentro do prazo permitido
-        deactivate Sessao
-
+        
         Cliente->>Filme: Disponibilidade()
         activate Filme
         Filme->>Cinema: Disponibilidade()
         activate Cinema
         Cinema->>Sessao: Disponibilidade()
-        activate Sessao
         Sessao->>Sala: Disponibilidade()
         activate Sala
         Sala->>Assento: listarMelhoresAssentos()
@@ -410,7 +409,6 @@ sequenceDiagram
         Sala-->>Sessao: Ok
         deactivate Sala
         Sessao-->>Cinema: Ok
-        deactivate Sessao
         Cinema-->>Filme: Ok
         deactivate Cinema
         Filme-->>Cliente: Mapa com melhores assentos destacados
@@ -418,21 +416,19 @@ sequenceDiagram
 
         Cliente-->>ProgramaFidelidade: Exibe melhores assentos
         cf->>Assento: Reserva() [seleciona assento preferencial]
-        activate Assento
         Assento->>Assento: bloquearTemporariamente(15min)
         Assento-->>Cliente: Reserva provisória confirmada
-        deactivate Assento
         ProgramaFidelidade-->>cf: Assentos reservados. Prossiga para a compra (UC 08).
-
+        
     else Sessão com mais de 2 dias de antecedência
         Sessao-->>Cliente: Benefício não disponível para esta sessão.
         deactivate Sessao
         Cliente-->>ProgramaFidelidade: Benefício bloqueado.
+        deactivate Cliente
         ProgramaFidelidade-->>cf: Aviso: melhores assentos disponíveis apenas para sessões em até 2 dias.
     end
-
-    deactivate Cliente
     deactivate ProgramaFidelidade
+
 ```
 
 ## UC 10 – Validar o ingresso aniversário
@@ -471,11 +467,9 @@ sequenceDiagram
 
         alt Sessão comum (permitida pelo cupom)
             Ingresso-->>Cliente: Cupom válido. Ingresso gratuito aplicado.
-            deactivate Ingresso
             Cliente-->>cf: Ingresso gratuito confirmado!
         else Sessão especial (não permitida pelo cupom)
             Ingresso-->>Cliente: Aviso: cupom não válido para sessões especiais.
-            deactivate Ingresso
             Cliente-->>cf: Cupom inválido para esta sessão. Escolha outra sessão ou pague o valor integral.
         end
 
@@ -485,7 +479,9 @@ sequenceDiagram
         Cliente-->>cf: Não foi possível validar o cupom. Verifique seus dados cadastrais.
     end
 
+    
     deactivate Cliente
+
 
 ```
 
@@ -529,7 +525,6 @@ sequenceDiagram
 ## UC 12 – Gerenciar Salas e Assentos
 
 ```mermaid
-
 sequenceDiagram
     actor admin as Administrador
     participant Cinema
@@ -553,11 +548,11 @@ sequenceDiagram
         admin->>Assento: marcarMelhoresAssentos(assentos[])
         Assento->>Assento: classificarComoPreferencial()
         Assento-->>admin: Melhores assentos marcados. Confirmar?
-        deactivate Assento
 
         admin->>Sala: confirmar()
         Sala->>Sala: registrarSalaEAssentos()
         Sala-->>admin: Sucesso! Sala, mapa e melhores assentos registrados.
+        deactivate Assento
         deactivate Sala
 
     else Editar sala existente
@@ -572,15 +567,15 @@ sequenceDiagram
         alt Sem conflito com reservas futuras
             admin->>Assento: redefinirMelhoresAssentos(assentos[])
             Assento-->>admin: Layout e melhores assentos atualizados.
-            deactivate Assento
             admin->>Sala: confirmar()
             Sala->>Sala: atualizarRegistro()
             Sala-->>admin: Sucesso! Sala atualizada.
-            deactivate Sala
+            
+            
         else Conflito: assentos alterados possuem reservas futuras
             Assento-->>admin: Erro: layout impossível. Assentos com reservas futuras foram afetados.
-            deactivate Assento
             Sala-->>admin: Alteração bloqueada. Resolva os conflitos antes de prosseguir.
+            deactivate Assento
             deactivate Sala
         end
 
@@ -593,13 +588,14 @@ sequenceDiagram
             Sala->>Assento: removerAssentos()
             activate Assento
             Assento-->>Sala: Assentos removidos.
-            deactivate Assento
             Sala-->>admin: Sucesso! Sala e assentos removidos.
+            deactivate Assento
         else Com sessões futuras programadas
             Sala-->>admin: Erro: remoção bloqueada. Existem sessões futuras para esta sala.
         end
         deactivate Sala
     end
+
 ```
 
 
