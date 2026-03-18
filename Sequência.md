@@ -132,24 +132,32 @@ sequenceDiagram
     Cliente->>Filme: Disponibilidade(filtros)
     activate Filme
     Filme->>Sessao: Disponibilidade()
+    
     activate Sessao
+    
 
     alt Sessões encontradas
+        activate Sessao
         Sessao-->>Filme: Lista de sessões disponíveis
         deactivate Sessao
+        activate Filme
         Filme-->>Cliente: Lista de filmes com horários, sala e disponibilidade
         deactivate Filme
         Cliente-->>c: Exibe filmes e sessões
         Cliente-->>cf: Exibe filmes e sessões
     else Nenhuma sessão encontrada
+        activate Sessao
         Sessao-->>Filme: Lista vazia
         deactivate Sessao
+        deactivate Sessao
+        activate Filme
         Filme-->>Cliente: Sem resultados
+        deactivate Filme
         deactivate Filme
         Cliente-->>c: Aviso: nenhum filme em cartaz para os critérios selecionados.
         Cliente-->>cf: Aviso: nenhum filme em cartaz para os critérios selecionados.
     end
-
+    
     deactivate Cliente
 ```
 
@@ -181,7 +189,6 @@ sequenceDiagram
     Sala->>Assento: listarAssentos()
     activate Assento
     Assento-->>Sala: Mapa de assentos (livres/ocupados)
-    deactivate Assento
     Sala-->>Sessao: Mapa disponível
     deactivate Sala
     Sessao-->>Cinema: Ok
@@ -195,21 +202,19 @@ sequenceDiagram
 
     c->>Cliente: selecionarAssentos(assentos[])
     Cliente->>Assento: Reserva()
-    activate Assento
 
     alt Assento(s) disponível(is)
         Assento->>Assento: bloquearTemporariamente(15min)
         Assento-->>Cliente: Reserva provisória confirmada (15 min)
-        deactivate Assento
-        Cliente-->>c: Prossiga para o pagamento.
     else Assento(s) não disponível(is)
         Assento-->>Cliente: Erro: assento(s) já ocupado(s).
-        deactivate Assento
-        Cliente-->>c: Assentos indisponíveis. Selecione outros no mapa atualizado.
     end
-
+    
+    Assento-->>Cliente: (return)
+    deactivate Assento
+    Cliente-->>c: (response)
     deactivate Cliente
-  
+
 ```
 ## UC 06 – Autenticar de Meia Entrada
 ```mermaid
@@ -231,7 +236,6 @@ sequenceDiagram
 
     alt Documento válido e comprovado
         Ingresso-->>Cliente: Validado. Desconto aplicado ao ingresso.
-        deactivate Ingresso
         Cliente-->>c: Meia-entrada confirmada.
         Cliente-->>cf: Meia-entrada confirmada.
     else Documento inválido ou não comprovado
@@ -245,9 +249,10 @@ sequenceDiagram
             Cliente-->>cf: Prosseguindo com valor integral.
         end
     end
-
-    deactivate Cliente
     
+    
+    deactivate Cliente
+
     
 ```
 
