@@ -415,9 +415,12 @@ sequenceDiagram
         deactivate Filme
 
         Cliente-->>ProgramaFidelidade: Exibe melhores assentos
+        
         cf->>Assento: Reserva() [seleciona assento preferencial]
+        activate Assento
         Assento->>Assento: bloquearTemporariamente(15min)
         Assento-->>Cliente: Reserva provisória confirmada
+        deactivate Assento
         ProgramaFidelidade-->>cf: Assentos reservados. Prossiga para a compra (UC 08).
         
     else Sessão com mais de 2 dias de antecedência
