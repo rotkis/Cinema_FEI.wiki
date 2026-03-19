@@ -438,14 +438,13 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Sistema
     actor cf as Cliente Fidelidade
     participant ProgramaFidelidade
     participant Cliente
     participant Ingresso
 
     loop Verificação diária
-        Sistema->>ProgramaFidelidade: Aniversario()
+        cf->>ProgramaFidelidade: Aniversario()
         activate ProgramaFidelidade
         ProgramaFidelidade->>ProgramaFidelidade: verificarAniversariantesDoMes()
 
