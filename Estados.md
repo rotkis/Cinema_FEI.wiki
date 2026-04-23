@@ -10,42 +10,8 @@ Diagrama de estados
 ## Cliente
 ![Cliente](https://www.plantuml.com/plantuml/png/XP11ZXCn44NtFeKbDe0qOeOH8B50qvFkIDcmI9PH5aMx25RSTbHL7QIiE0GNu2pSX9DGRZbHDosHJMJdl__xVp-n04dV1Ri87gEWuOEFHo3ex4P0y1dQmvvI7zqYXKJsHLCj7-jcXYLoI0LvV7vVFpoCa8eeVP-B8tybGlvBBxXCKGhvziEx-_jgIluV-BUi44HMIOSPyHBGrXxsIe9rQ1iMS8djdny_TJqmu_KHpFRrpjxTVRAV8It00GifQipaQZzQ_NbZOTy3EQ2Yf9UlfjmGr7GNMMshw5iFPDlobp4ZkQGU2J6stv3gN58pHqWEhCIVChnrmuZJxr_1ws6drb4HKx3Ij4Lce8rdmGvK7jGXReqG_1cYIsjaf1EePtccSfcWgmWbj4REnxmaHO4He--dUXDR9BhAPlwHKemnOEjJ1AgOCOfMdyFJsHhvrLEdu_FaosrK-9OVj5p8TcCkYqgReUscvoD6pab5dlWrVLYUnHkhdp2wlWlcBm00)
 
-## Sessão
-```mermaid
-stateDiagram-v2
-    [*] --> Programada
-    
-    state "Programada" as Prog {
-        entry / RegistrarSalasFilmes()
-        note right: Criada pelo Administrador
-    }
-    
-    state "VendasAbertas" as Venda {
-        entry / DisponibilizarAssentos()
-        entry / AtivarRegraFidelidade()
-        note right: Vendas liberadas (ex: 3 dias antes)
-    }
-    
-    state "EmExibição" as Exib {
-        entry / BloquearNovasVendas()
-        entry / IniciarControleAcesso()
-        note right: Cliente escaneia ingresso
-    }
-    
-    state "Encerrada" as Enc {
-        entry / GerarRelatorioAutomatico()
-        entry / CalcularRendaFinal()
-        note right: Dispara relatório ANCINE
-    }
-    
-    Prog --> Venda : AbrirVendas [antecedencia >= 2d] / LiberarAssentos()
-    Venda --> Exib : IniciarSessao / BloquearVendas()
-    Exib --> Enc : TerminarExibicao / ConsolidaDados()
-    Prog --> [*] : CancelarSessao / NotificarClientes()
-    Venda --> [*] : CancelarSessao / ReembolsarIngressos()
-    Enc --> [*] : ArquivarDados()
-```
-
+## Cinema
+![Cinema](https://www.plantuml.com/plantuml/png/SoWkIImgAStDuG8oIb8Ld3FpKdCJ5Qgv580WMYjMGLVNJi4pBoMpk20_BxCiDGSaWI80Lk62u5ef92OLPHPfQ89L8YGG9Y5KfgKcPoJYKEgQwvkOLrgIcfUSc0zKcfcNcPoPM8GGW-X2KORfbEJylEISqanKRRLS3gbvAK0_0m00)
 ## Pagamento
 
 ```mermaid
