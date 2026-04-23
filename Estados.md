@@ -12,41 +12,8 @@ Diagrama de estados
 
 ## Cinema
 ![Cinema](https://www.plantuml.com/plantuml/png/SoWkIImgAStDuG8oIb8Ld3FpKdCJ5Qgv580WMYjMGLVNJi4pBoMpk20_BxCiDGSaWI80Lk62u5ef92OLPHPfQ89L8YGG9Y5KfgKcPoJYKEgQwvkOLrgIcfUSc0zKcfcNcPoPM8GGW-X2KORfbEJylEISqanKRRLS3gbvAK0_0m00)
-## Pagamento
-
-```mermaid
-stateDiagram-v2
-    [*] --> Pendente
-    
-    state "Pendente" as Pend {
-        entry / GerarTransacaoID()
-        entry / ValidarRegraMeiaEntrada()
-        note right: Aguardando confirmação bancária
-    }
-    
-    state "Aprovado" as Aprob {
-        entry / ConfirmarVenda()
-        entry / AtualizarFidelidadePontos()
-        note right: Gateway retorna OK
-    }
-    
-    state "Recusado" as Recus {
-        entry / RegistrarMotivoFalha()
-        note right: Saldo insuficiente / Erro
-    }
-    
-    state "EmEstorno" as Est {
-        entry / SolicitarGateway()
-        note right: Cancelamento solicitado
-    }
-    
-    Pend --> Aprob : ReceberConfirmacao / LiberarAssentoDefinitivo()
-    Pend --> Recus : FalhaGateway / NotificarCliente()
-    Recus --> Pend : TentarNovamente / RecalcularTaxas()
-    Aprob --> Est : SolicitarReembolso [dentroPolitica == true] / ValidarJustificativa()
-    Est --> [*] : ConfirmarEstorno / LiberarAssento()
-    Aprob --> [*] : ProcessoFinanceiroFechado()
-```
+## Filme
+![Filme](https://www.plantuml.com/plantuml/png/RO_12i8m44Jl-Oezja9_m8DKf7w07aiFQxA7XQQ1tLW4yTzDWe62pMd2l65sUeqeyUbdaqGakFBi2Tu6qXiF4tJT2IxeKAEW2t04-_j8qnPeOsPsyCEB7smniwWQBAFSIHL3qyAeHPqZhpYL-8R_gwB5aWXA9VORR-J3oYKWMLAzh1g5IblCn_IqkBJr2m00)
 
 ## Ingresso
 ![Cinema](https://www.plantuml.com/plantuml/png/VP31IiD048Rl-nG3NbGeMcXLF4ZJs8W7GP1wAJsCsJ4itUoMsGc29n_29_H9t8GDXaPw6_R__c-MMGH1bgQsAkoCsoDZ3I-2GaiiTnNxnkdSMyzmihegfiLoX7dMn0cPtioBR3v0CcR_yN-O-fa8cxT6gF1E4dcPpsRN-I5v33Zyh32w42DoeiI89RWtM4KIGHEiWg3s0Nw-lY6t60B1ewkOGl1ARSwtC9dSGLOro1gTzW_4M6ACHazm2zh31L3O4oC_OuKrEV6dPsEsaxQpRckRVSz2wTsxuJg-RvLAGFBcteN62aPV2bh9gZPYEgYRU9Zbw4godQAVMQdKwBMlQ8rk__H49hhxk1EinLZpsGaInq1E63KcxjYYDFsjOgfCY6rEIJfF3oPPlBbI_UPnTnrY9UN3oeASRchx2m00)
