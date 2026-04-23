@@ -18,56 +18,5 @@ Diagrama de estados
 ## Ingresso
 ![Ingresso](https://www.plantuml.com/plantuml/png/VP2_IWGn4CRxFCMKAXps5dAo7c8Xs9pDSSMm6SD0_XmpsSRAX_09VHAJaB32mdN3VB_lDo5xpIXv2TvapfxWcT491WHBS2YPJGg_tpymULGbU8rEI3KPSxexmsxt24zkGR4ORNeXmHbBj5d10zW4zq1wAGjvHuU1OautjrksIUjiQ-rq6IpCANwoXB8_6zE1xfrIrCLdBBuULCaXSEO6jKd-PnF6cNnJZ5cCwOsX_K3FjhxfZRYwHrm5nyoUlvgWSm8Kiw35mLqvrAVrb91ZBMtfIV-U0NPP-NDZnkLjzwYrikQZigTeb-3_0000)
 
-## Relatório
-
-```mermaid
-stateDiagram-v2
-    [*] --> AguardandoGeracao
-    
-    state "AguardandoGeracao" as Ag {
-        entry / ColetarDadosSessao()
-        note right: Trigger automático ao encerrar sessão
-    }
-    
-    state "Gerado" as Ger {
-        entry / ConsolidarVendasRenda()
-        entry / SepararMeiaEntradaCategoria()
-        note right: Dados estruturados prontos
-    }
-    
-    state "Revisado" as Rev {
-        entry / ValidarAdministrador()
-        note right: Auditoria interna (opcional)
-    }
-    
-    state "EnviadoANCINE" as ANC {
-        entry / TransmitirListaOFICIAL()
-        entry / SalvarComprovanteEnvio()
-        note right: Integração com API ANCINE
-    }
-    
-    Ag --> Ger : ProcessarDados / CalcularTotais()
-    Ger --> Rev : SolicitarAprovacao / FlagRevisaoManual()
-    Ger --> ANC : EnvioAutomatico [tipoObrigatorio == true] / AssinarDigital()
-    Rev --> ANC : AprovarAdmin / TransmitirDados()
-    ANC --> [*] : ConfirmarRecebimentoANCINE()
-    Rev --> [*] : ArquivarSemEnvio()
-```
-@startuml
-[*] --> Consultando : Consultar ingresso (Pós-Compra)
-[*] --> Comprando : Comprar ingresso (Pré-Compra)
-Comprando : Compra()
-
-Consultando: Consultar()
-Consultando --> [*]
-Consultando --> GerandoIngresso: Gerar ingresso
-GerandoIngresso: GerarQRCode()
-GerandoIngresso --> [*]
-
-Comprando --> ValidandoMeia : Validando meia entrada
-Comprando --> ValidandoAniversario : Validando ingresso aniversario
-ValidandoMeia: ValidacaoMeia()
-ValidandoAniversario: ValidacaoAniversario()
-ValidandoMeia --> Consultando: Consultar ingresso
-ValidandoAniversario --> Consultando : Consultar ingresso
-@enduml
+## Sessao
+![sessao](https://www.plantuml.com/plantuml/png/RT2n2W8n30RW_PuYemht0WvoXo0uEuf3w0KDr1RIwg3uxiRcoE9r2idN_BH3gIZrSO-T5fNWHALWXdS7UiwR2_Jz3iOhfGadX2q4OHH3gtL3FcooylF7RbbGE1yJ1tQeCrC7JXZvPHif1HBLVsgFEebphDMobBdanbIfpDZJZEkZMjklUVVJ3RfM_-8B)
