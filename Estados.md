@@ -7,21 +7,21 @@ stateDiagram-v2
     
     state "Disponível" as Disp {
         entry / VerificarDisponibilidade()
-        note right: vago = true
     }
+    note right of Disp: vago = true
     
     state "Reservado" as Res {
         entry / IniciarTimer(15min)
         entry / BloquearSelecaoOutros()
         exit / LiberarAssento()
-        note right: Bloqueio temporário durante checkout
     }
+    note right of Res: Bloqueio temporário durante checkout
     
     state "Vendido" as Vend {
         entry / AtualizarRendaSessao()
         entry / MarcarVagoFalse()
-        note right: Pagamento confirmado
     }
+    note right of Vend: Pagamento confirmado
     
     Disp --> Res : SelecionarAssento [vago == true] / BloquearParaCheckout()
     Res --> Vend : ConfirmarPagamento / EmitirIngresso()
