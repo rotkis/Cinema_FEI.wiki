@@ -1,34 +1,10 @@
 Diagrama de estados
 
-## Assento
-```mermaid
-stateDiagram-v2
-    [*] --> Disponível
-    
-    state "Disponível" as Disp {
-        entry / VerificarDisponibilidade()
-    }
-    note right of Disp: vago = true
-    
-    state "Reservado" as Res {
-        entry / IniciarTimer(15min)
-        entry / BloquearSelecaoOutros()
-        exit / LiberarAssento()
-    }
-    note right of Res: Bloqueio temporário durante checkout
-    
-    state "Vendido" as Vend {
-        entry / AtualizarRendaSessao()
-        entry / MarcarVagoFalse()
-    }
-    note right of Vend: Pagamento confirmado
-    
-    Disp --> Res : SelecionarAssento [vago == true] / BloquearParaCheckout()
-    Res --> Vend : ConfirmarPagamento / EmitirIngresso()
-    Res --> Disp : TimerEsgotado / LiberarAssento()
-    Res --> Disp : CancelarReserva / LiberarAssento()
-    Vend --> [*] : SessaoEncerrada()
-```
+## Administrador 
+![Administrador](https://www.plantuml.com/plantuml/png/ZP71IWCn48RlUOgX9nNw0WjAHT6BKB17yH2IiGnaCsKcUr5yTpDBLbq8fNlQVFF_7nEoq-AbJ6DozQSWtCUHCcaH7rdWoq7ztcxUORkzWqVKm1b3gJCRhC2SUFWz3I3e4trwUU4ZvQjhA_pDLxvMI7pagNIJ1qmOYBFFaVSd51-yDNJ1iZzLqghTi5cUKJ07Clv4QKIj2hOYtCBcOoQRYmq7LEMrGWrTuZ3sYiaN5kB_1bdWxEWiR09xZW42vv0cadRfpcRdikiDMd80MP158hUySzzkXpbEO_e1)
+
+## Relatorio
+![Relatorio](https://www.plantuml.com/plantuml/png/JO-n2i9038RtUugChL3S7QIAuYgkuX3QI0_kBfAc3ehlRdeUnPl2vSlt9-seA3h5uAnGWWi5L1RFy7PWxxgwGTDiuHZtWgbZs40d7gMgv_RodPcp4ALkeDHdZ0EP-u0zZuN-0_B0YGGpU_S9WtyjsjB8mUdfVn3DbImBLZMiBIG-KDI70ICbvTsaN1nbC4li2lTnhGNRfLy0)
 
 ## Sessão
 ```mermaid
