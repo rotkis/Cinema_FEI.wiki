@@ -49,39 +49,9 @@ stateDiagram-v2
 ```
 
 ## Ingresso
-```mermaid
-stateDiagram-v2
-    [*] --> Emitido
-    
-    state "Emitido" as Emit {
-        entry / GerarCodigoQR()
-        entry / VincularAssentoCliente()
-        note right: Pós-pagamento
-    }
-    
-    state "Valido" as Valid {
-        entry / AtivarScaner()
-        note right: Pronto para uso na data/hora
-    }
-    
-    state "Utilizado" as Uso {
-        entry / RegistrarCheckin()
-        entry / InvalidarQR()
-        note right: Acesso concedido
-    }
-    
-    state "Expirado" as Exp {
-        entry / InvalidarAcesso()
-        note right: Sessão já iniciou ou passou
-    }
-    
-    Emit --> Valid : InicioSessaoProximo [data == hoje] / AtivarValidade()
-    Valid --> Uso : EscanearQRCode [codigoValido == true] / MarcarUsado()
-    Valid --> Exp : SessaoIniciada / BloquearEntrada()
-    Emit --> Exp : CancelarSessao / NotificarCliente()
-    Uso --> [*] : SessaoEncerrada()
-    Exp --> [*] : DescartarRegistro()
-```
+![Cinema](https://www.plantuml.com/plantuml/png/VP31IiD048Rl-nG3NbGeMcXLF4ZJs8W7GP1wAJsCsJ4itUoMsGc29n_29_H9t8GDXaPw6_R__c-MMGH1bgQsAkoCsoDZ3I-2GaiiTnNxnkdSMyzmihegfiLoX7dMn0cPtioBR3v0CcR_yN-O-fa8cxT6gF1E4dcPpsRN-I5v33Zyh32w42DoeiI89RWtM4KIGHEiWg3s0Nw-lY6t60B1ewkOGl1ARSwtC9dSGLOro1gTzW_4M6ACHazm2zh31L3O4oC_OuKrEV6dPsEsaxQpRckRVSz2wTsxuJg-RvLAGFBcteN62aPV2bh9gZPYEgYRU9Zbw4godQAVMQdKwBMlQ8rk__H49hhxk1EinLZpsGaInq1E63KcxjYYDFsjOgfCY6rEIJfF3oPPlBbI_UPnTnrY9UN3oeASRchx2m00)
+
+
 ## Relatório
 
 ```mermaid
